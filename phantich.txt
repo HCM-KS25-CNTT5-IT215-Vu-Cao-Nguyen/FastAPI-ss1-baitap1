@@ -1,0 +1,25 @@
+1. Phân tích lỗi 
+- Khi client gửi request thì FastAPI sẽ sử lí theo các bước:
++ Request được gửi đến endpoint @app.get("/getStudents)
++ API gọi hàm def get_student()
++ Hàm thực thi return "Danh sách sinh viên: " + str(students)
++ FastAPI đóng gói kết quả thành JSON nhưng kiểu dữ liệu vẫn là string
+
+2. Vì sao FastAPI không nên trả về string 
+API REST nên trả về JSON Object hoặc JSON Array, không nên trả về chuỗi tự ghép
+
+Frontend cần:
+
+[
+    "An",
+    "Binh",
+    "Cuong"
+]
+
+nếu trả về string "Danh sach sinh vien: ['An','Binh','Cuong']"
+frontend phải tự parse chuỗi không tận dụng được khả năng tự động serialize của FastAPI
+
+3. Lỗi trong thiết kế REST endpoint
+endpoint hiện tại: /getStudents
+không đúng quy ước vì dùng động từ get, dùng CamelCase và endpoint biểu diễn hành động thay vì tài nguyên
+đúng nên là /students
